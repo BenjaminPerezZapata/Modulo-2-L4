@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wallet - Enviar Dinero</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      padding: 30px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card shadow-sm p-4">
+          <h2 class="mb-4 text-center">Enviar Dinero</h2>
+          
+          <form class="mb-4">
+            <label for="searchContact" class="form-label">Buscar en la agenda de transferencias:</label>
+            <div class="input-group">
+              <input type="text" class="form-control" id="searchContact" placeholder="Nombre, alias o banco...">
+              <button class="btn btn-primary" type="button">Buscar</button>
+            </div>
+          </form>
+
+          <div class="d-grid gap-2 mb-4">
+            <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#modalContacto">
+              + Agregar nuevo contacto
+            </button>
+          </div>
+
+          <h4 class="mb-3">Contactos</h4>
+          <ul id="contactList" class="list-group mb-4">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <strong class="d-block">John Doe</strong>
+                <small class="text-muted">Rut: 12.345.678-9 | Alias: Juan Perez | Banco: Banco de Chile</small>
+              </div>
+              <button class="btn btn-sm btn-primary">Enviar</button>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <strong class="d-block">Jane Smith</strong>
+                <small class="text-muted">Rut: 98.765.432-1 | Alias: Jane Smith | Banco: Banco Estado</small>
+              </div>
+              <button class="btn btn-sm btn-primary">Enviar</button>
+            </li>
+          </ul>
+
+          <div class="text-center">
+            <a href="menu.html" class="btn btn-secondary w-100">Volver al Menú Principal</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalContacto" tabindex="-1" aria-labelledby="modalContactoLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalContactoLabel">Agregar Nuevo Contacto</h5>
+          <button type="button" class="btn-close" data-bs-shadow="none" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label for="newName" class="form-label">Nombre Completo</label>
+              <input type="text" class="form-control" id="newName" placeholder="Ej: Juan Pérez" required>
+            </div>
+            <div class="mb-3">
+              <label for="newCbu" class="form-label">CBU / Cuenta</label>
+              <input type="text" class="form-control" id="newCbu" required>
+            </div>
+            <div class="mb-3">
+              <label for="newAlias" class="form-label">Alias</label>
+              <input type="text" class="form-control" id="newAlias">
+            </div>
+            <div class="mb-3">
+              <label for="newBank" class="form-label">Banco</label>
+              <input type="text" class="form-control" id="newBank" required>
+            </div>
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+              <button type="submit" class="btn btn-success">Guardar Contacto</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
